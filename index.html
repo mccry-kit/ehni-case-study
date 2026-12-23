@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EHNI — a mobile product case study by Kit McCrystal, Product Lead.">
+<meta name="theme-color" content="#1f4d2b">
+<title>EHNI · Golf Tour Companion Case Study | Kit McCrystal</title>
+<link rel="icon" href="assets/ehni-logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <a class="brand" href="#top" aria-label="EHNI case study home"><img src="assets/ehni-logo.png" alt="" width="50" height="50"><span>Kit McCrystal <small>Product Lead</small></span></a>
+ <a class="repo" href="https://github.com/mccry-kit/ehni-case-study">GitHub project overview <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+ <div class="hero" id="top">
+ <div class="hero-inner">
+  <div class="hero-copy"><p class="eyebrow">Mobile product case study</p><h1>One tour.<br>One companion.</h1><p class="hero-deck">EHNI brings the logistics, competition and shared experience of a golf tour into one mobile product.</p><div class="hero-actions"><a class="button" href="#the-opportunity">Explore the case study <span aria-hidden="true">↓</span></a></div><p class="status"><span></span> Privately distributed · Target public launch 2027</p></div>
+  <div class="hero-visual"><img src="assets/product-journeys.svg" alt="Illustrative home, score entry and leaderboard screens with fictional tour data" width="1200" height="735"></div>
+ </div>
+ </div>
+ <div class="facts"><div><span>My role</span><strong>Solo PM, designer & engineer</strong></div><div><span>Product</span><strong>iOS + Android</strong></div><div><span>First tour</span><strong>4 rounds completed</strong></div><div><span>Real-world milestone</span><strong>Prizegiving run in app</strong></div></div>
+ <div class="layout">
+ <aside class="contents"><nav aria-label="Case study contents"><p>In this case study</p><a href="#the-opportunity">The opportunity</a><a href="#discovery-and-prioritisation">Discovery and prioritisation</a><a href="#designing-the-mobile-experience">Designing the mobile experience</a><a href="#evolving-a-full-stack-mobile-product">Evolving a full-stack mobile product</a><a href="#testing-release-and-iteration">Testing, release and iteration</a><a href="#ai-assisted-product-development">AI-assisted product development</a><a href="#real-world-use-and-what-i-learned">Real-world use and what I learned</a></nav></aside>
+ <article><section class="story-section" id="the-opportunity"><div class="section-heading"><h2>The opportunity</h2></div><div class="section-content"><p>Each year I join a golf tour with friends. We wanted to make the trip easier to follow and more engaging by tracking rounds, running a Ryder Cup-style competition and making the itinerary accessible to everyone throughout the trip.</p>
+<p>The goal was a companion for the whole tour experience, from knowing where to be next to following the competition and celebrating its results.</p>
+<p>The initial audience was our own group. Participants needed quick access to personal schedules, score entry and standings. Organisers needed a reliable way to coordinate rounds, teams, accommodation and score reviews. A wider offering for other tour groups is a possibility I am exploring.</p></div></section><section class="story-section" id="discovery-and-prioritisation"><div class="section-heading"><h2>Discovery and prioritisation</h2></div><div class="section-content"><p>I built an early version and shared it with two tour founders. We discussed pain points, which features would be useful and why, then agreed a first-year MVP around the essential jobs of a tour.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">User need</th><th scope="col">Product response</th></tr></thead><tbody><tr><td>Know what happens next</td><td>A personal dashboard and itinerary</td></tr><tr><td>Take part in the competition</td><td>Round details, score entry and approval</td></tr><tr><td>Follow progress fairly</td><td>Live progress and confirmed standings</td></tr><tr><td>Coordinate the trip</td><td>Tour, team, round and accommodation management</td></tr><tr><td>Resolve outstanding tasks</td><td>Action-oriented notifications and review</td></tr></tbody></table></div>
+<p>I planned delivery in phases, including user journeys, backend foundations, scoring logic, integration, authentication, manual score entry, organiser tooling, stability and private distribution. I defined expected loading, empty and error states and captured feature inputs, outputs and edge cases before integration.</p>
+<p>A reviewed manual scorecard workflow was essential for the MVP. Automated image extraction was deliberately placed after the core experience so that the tour could run on a dependable scoring process without relying on an additional unproven integration.</p></div></section><section class="story-section" id="designing-the-mobile-experience"><div class="section-heading"><h2>Designing the mobile experience</h2></div><div class="section-content"><p>The design uses a golf-inspired palette of deep green, warm cream and gold. A consistent navigation shell gives participants five primary destinations: Home, Itinerary, Scores, Leaderboard and Members. Profile and notifications provide access to secondary tasks, while role-appropriate administration is available from the profile.</p>
+<p>Home combines information about the current tour, personal logistics, the next activity, standings and actions requiring attention. The layout changes with the tour&#x27;s state. Cards, status cues and focused review screens support brief interactions between rounds and more detailed review when time permits.</p>
+<figure><img src="assets/product-journeys.svg" alt="Illustrations of Home, score entry and leaderboard using fictional data" loading="lazy"></figure>
+<p class="caption">Illustrative views based on the implemented interface. All names, dates and scores shown are fictional.</p>
+<h3>Journey A · Get ready for the next round</h3>
+<p>Open Home, check the current tour and the next scheduled activity, then open the itinerary for the relevant tee time and group. Accommodation and other logistics are available in the same experience.</p>
+<h3>Journey B · Record and trust a result</h3>
+<p>Enter scores during a round or complete a scorecard afterwards. Review the submission and complete the approval process. Where a result needs clarification, the workflow surfaces it for review or correction.</p>
+<h3>Journey C · Follow the competition</h3>
+<p>View team and individual standings. Provisional views give players a sense of the competition as it unfolds, while confirmed standings and statistics use approved results. The distinction helps maintain confidence in the eventual results.</p>
+<h3>Journey D · Run the tour</h3>
+<p>Organisers manage the roster, teams, rooms, rounds, itinerary and outstanding score actions through a dedicated administrative experience. They can update arrangements as the trip evolves without requiring direct database access.</p></div></section><section class="story-section" id="evolving-a-full-stack-mobile-product"><div class="section-heading"><h2>Evolving a full-stack mobile product</h2></div><div class="section-content"><p>I began by building the experience with representative data, then established clear boundaries between UI, state and data access. I replaced mock implementations with live services incrementally, giving the interface room to evolve while the backend was developed.</p>
+<figure><img src="assets/architecture.svg" alt="Sanitised architecture showing the mobile app, service layer, backend and delivery" loading="lazy"></figure>
+<h3>Technology choices</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Decision</th><th scope="col">Rationale and trade-off</th></tr></thead><tbody><tr><td>React Native + Expo</td><td>One cross-platform mobile implementation and a managed build workflow. Native capabilities and platform-specific behaviour still require device testing.</td></tr><tr><td>TypeScript and clear contracts</td><td>Explicit data shapes support coordination between UI and backend. Contracts must evolve carefully as features move to live data.</td></tr><tr><td>Supabase + PostgreSQL</td><td>Managed authentication, relational data and storage reduce operational overhead for a solo builder. Access policies and integrity still require deliberate design and verification.</td></tr><tr><td>Incremental live integration</td><td>Prototype realistic journeys quickly, then connect feature areas progressively. This creates temporary mock/live coexistence that must be managed.</td></tr><tr><td>Confirmed and provisional standings</td><td>Make the tournament engaging during play while preserving trusted final results. The distinction adds state and testing complexity.</td></tr><tr><td>Manual-first scoring</td><td>Deliver a reliable workflow with human review. Automated extraction can be investigated after the baseline is stable.</td></tr></tbody></table></div>
+<h3>Data and integration</h3>
+<p>The conceptual data model centres on tours, participants, rounds, schedules, scores and results. Persistent identity and profile information are distinct from participation and competition-specific information. This supports historical views without conflating current tour information with previous results.</p>
+<p>Shared data drives organiser and participant views. The app uses managed authentication and role-aware access to help control who can view data and take actions. Score-related workflows distinguish draft, review and confirmed states. The same trusted results feed the leaderboard and statistics.</p>
+<p>The architecture also includes managed file storage for shared tour assets and persisted in-app notifications. Push notifications and automated scorecard extraction remain opportunities for future development.</p></div></section><section class="story-section" id="testing-release-and-iteration"><div class="section-heading"><h2>Testing, release and iteration</h2></div><div class="section-content"><p>I used an Expo-based development and release workflow, with separate staging and production contexts so features and database changes could be validated before distribution. Git branches and pull requests recorded changes across product slices. Build versioning, platform-specific fixes and crash monitoring were added during release preparation.</p>
+<p>Testing combined:</p>
+<ul>
+<li>Automated Jest tests for deterministic calculations, ranking, state selection and selected UI/service behaviour.</li>
+<li>TypeScript type checking and linting.</li>
+<li>Manual smoke tests for onboarding, permissions, scheduling, scoring and approvals, standings and administrator flows.</li>
+<li>Testing by tour participants on different devices.</li>
+<li>Android Alpha and Apple TestFlight for private distribution.</li>
+</ul>
+<p>At portfolio review, the local lint, typecheck and test command completed successfully, with 21 test suites and 78 passing tests. This measures the current automated suite. Broader backend integration, device and end-to-end coverage remain areas to strengthen.</p>
+<h3>How the build developed</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Focus</th></tr></thead><tbody><tr><td>Early prototype (March–April 2026)</td><td>Navigation, core screens, realistic scenarios, scoring and organiser flows</td></tr><tr><td>Integration (April–May 2026)</td><td>Authentication, shared live data, operational modules and notifications</td></tr><tr><td>Release readiness (May 2026)</td><td>Staging, build profiles, device fixes, score review and monitoring</td></tr><tr><td>Competition refinements (May 2026)</td><td>Live scoring, provisional standings, team-round views and tour statistics</td></tr></tbody></table></div></div></section><section class="story-section" id="ai-assisted-product-development"><div class="section-heading"><h2>AI-assisted product development</h2></div><div class="section-content"><p>I owned the product decisions, design and engineering as a solo builder. I used Codex with Figma during the design process and AI-assisted coding throughout implementation. Working across discovery, design, data contracts and the application allowed me to take a feature from a user need through to a working interface and release.</p>
+<p>My role included defining what to build, reviewing the behaviour of the generated implementation, making trade-offs and working through fixes. The codebase records successive refinements to scoring, layout, authentication and release readiness. Tests, structured documentation and feedback from participants provided ways to assess the product as it evolved.</p>
+<p>This project strengthened my ability to use AI as a development partner while remaining accountable for the product experience and delivery.</p></div></section><section class="story-section" id="real-world-use-and-what-i-learned"><div class="section-heading"><h2>Real-world use and what I learned</h2></div><div class="section-content"><p>The app was privately released for our May golf tour. We completed four rounds of golf, cancelled one round and the app handled the change. The prizegiving was run through the app. My qualitative observation was that the group seemed genuinely happy with the experience.</p>
+<p>The cancellation reinforced the importance of designing for changes to real events. The prizegiving demonstrated the value of carrying the scoring journey all the way through to the tour outcome. Testing across devices highlighted the need to validate mobile interactions in the context of actual use.</p>
+<p>This was a first-year personal project, designed for one specific group of friends. I intend to build on that experience and have a target public launch in 2027. A white-label approach is under consideration.</p>
+<h3>Future opportunities</h3>
+<ul>
+<li>Improve reliability and usability in varied connectivity conditions.</li>
+<li>Extend automated integration and end-to-end testing across critical mobile journeys.</li>
+<li>Explore push notifications and reviewed scorecard image capture after validating their value.</li>
+<li>Investigate how different tour groups configure competition formats, schedules and branding before expanding the product.</li>
+</ul>
+<p>The next step is to validate which improvements matter most in a tour setting and use the findings to guide scope for a wider release.</p>
+<p><strong>About the author</strong> — Kit McCrystal is a Product Lead. EHNI is a personal project demonstrating end-to-end product ownership, mobile design, technical delivery and learning through real-world use.</p></div></section></article>
+ </div>
+</main>
+<footer><div><strong>Kit McCrystal</strong><p>Product Lead · Mobile product design & technical delivery</p></div><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
